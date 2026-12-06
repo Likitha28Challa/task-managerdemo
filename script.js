@@ -35,6 +35,15 @@ function displayTasks() {
 
         li.appendChild(title);
 
+        // Edit button
+        let editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+
+        editButton.onclick = () => editTask(index);
+
+        li.appendChild(editButton);
+
         list.appendChild(li);
     });
 
@@ -42,6 +51,16 @@ function displayTasks() {
         "Total: " + tasks.length +
         " | Pending: " + tasks.filter(t => !t.completed).length +
         " | Completed: " + tasks.filter(t => t.completed).length;
+}
+
+function editTask(index) {
+
+    let newTitle = prompt("Edit task:", tasks[index].title);
+
+    if (newTitle !== null && newTitle.trim() !== "") {
+        tasks[index].title = newTitle.trim();
+        displayTasks();
+    }
 }
 
 displayTasks();
