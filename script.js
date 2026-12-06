@@ -43,6 +43,13 @@ function displayTasks() {
         editButton.onclick = () => editTask(index);
 
         li.appendChild(editButton);
+	let deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = () => deleteTask(index);
+
+        li.appendChild(deleteButton);
 
         list.appendChild(li);
     });
@@ -64,4 +71,9 @@ function editTask(index) {
 }
 
 displayTasks();
+function deleteTask(index) {
 
+    tasks.splice(index, 1);
+
+    displayTasks();
+}
