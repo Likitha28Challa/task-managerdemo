@@ -1,5 +1,6 @@
 
 let tasks = [];
+let currentFilter = "all";
 
 function addTask() {
 
@@ -27,6 +28,13 @@ function displayTasks() {
     list.innerHTML = "";
 
     tasks.forEach((task, index) => {
+	if (currentFilter === "pending" && task.completed) {
+    return;
+}
+
+if (currentFilter === "completed" && !task.completed) {
+    return;
+}
 
         let li = document.createElement("li");
 
@@ -92,6 +100,12 @@ function deleteTask(index) {
 function completeTask(index) {
 
     tasks[index].completed = !tasks[index].completed;
+
+    displayTasks();
+}
+function setFilter(filter) {
+
+    currentFilter = filter;
 
     displayTasks();
 }
