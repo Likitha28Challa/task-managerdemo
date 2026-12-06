@@ -17,6 +17,7 @@ function addTask() {
     });
 
     input.value = "";
+    saveTasks(); 
 
     displayTasks();
 }
@@ -86,21 +87,21 @@ function editTask(index) {
 
     if (newTitle !== null && newTitle.trim() !== "") {
         tasks[index].title = newTitle.trim();
+	saveTasks();
         displayTasks();
     }
 }
-
-displayTasks();
 function deleteTask(index) {
 
     tasks.splice(index, 1);
+    saveTasks();
 
     displayTasks();
 }
 function completeTask(index) {
 
     tasks[index].completed = !tasks[index].completed;
-
+    saveTasks();
     displayTasks();
 }
 function setFilter(filter) {
@@ -109,3 +110,23 @@ function setFilter(filter) {
 
     displayTasks();
 }
+async function loadTasks() {
+
+    let response = await fetch("/api/tasks");
+
+    tasks = await response.json();
+
+    displayTasks();
+}
+
+async function saveTasks() {
+
+    await fetch("/api/tasks", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(tasks)
+    });
+}
+loadTasks();
